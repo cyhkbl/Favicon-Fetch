@@ -1,4 +1,6 @@
-# 这是一个简洁的web工具，用来获取网站的标签页图标
+# Favicon-Fetch
+
+这是一个简洁的web工具，用来获取网站的标签页图标
 
 ## 功能说明
 
@@ -19,8 +21,11 @@
 
 ## 使用方法
 
-1. 在输入框中输入完整的网站URL（例如：https://www.google.com）
-2. 点击"获取网站图标"按钮
-3. 查看获取到的favicon及其相关信息
+1. 找到HTML文件并在浏览器中打开
+2. 在输入框中输入完整的网站URL（例如：https://www.google.com）
+3. 点击"获取网站图标"按钮
+4. 查看获取到的favicon及其相关信息
 
-这个工具可以帮助您轻松获取任何网站的标签页图标，无需手动查找源代码或使用其他复杂方法。
+### 当然，也可以使用本地服务器
+
+如果您已安装Python，可以在终端中导航到HTML文件所在目录，然后运行`python -m http.server 8000`。如果您使用Node.js，可以安装http-server包：`npm install -g http-server`，然后运行`http-server`。
