@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站图标获取工具</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .url-input {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .url-input:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .result-section {
+            display: none;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+        
+        .result-title {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .icon-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .favicon {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .icon-info {
+            text-align: left;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+        
+        .info-item {
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .info-value {
+            color: #7f8c8d;
+            word-break: break-all;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            display: none;
+            background-color: #ffeaa7;
+            color: #d63031;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+        
+        .instructions {
+            background-color: #e8f4fc;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .instructions ol {
+            padding-left: 1.5rem;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+        
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .icon-info {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>网站图标获取工具</h1>
+            <p class="subtitle">轻松获取任何网站的标签页图标 (Favicon)</p>
+        </header>
+        
+        <div class="input-section">
+            <input type="url" class="url-input" placeholder="请输入完整的网站URL (例如: https://www.example.com)" id="urlInput">
+            <button class="btn" id="fetchBtn">获取网站图标</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在获取网站图标...</p>
+        </div>
+        
+        <div class="error" id="error">
+            <p id="errorMessage"></p>
+        </div>
+        
+        <div class="result-section" id="resultSection">
+            <h2 class="result-title">网站图标</h2>
+            <div class="icon-container">
+                <img src="" alt="网站图标" class="favicon" id="faviconImg">
+            </div>
+            <div class="icon-info">
+                <div class="info-item">
+                    <span class="info-label">图标URL:</span>
+                    <span class="info-value" id="iconUrl"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">图标尺寸:</span>
+                    <span class="info-value" id="iconSize"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">网站域名:</span>
+                    <span class="info-value" id="websiteDomain"></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>使用说明</h3>
+            <ol>
+                <li>在输入框中输入完整的网站URL（例如：https://www.google.com）</li>
+                <li>点击"获取网站图标"按钮</li>
+                <li>工具将自动获取并显示网站的favicon图标</li>
+                <li>您可以看到图标的URL、尺寸和网站域名等信息</li>
+            </ol>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 网站图标获取工具 | 轻松获取任何网站的favicon</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlInput = document.getElementById('urlInput');
+            const fetchBtn = document.getElementById('fetchBtn');
+            const loading = document.getElementById('loading');
+            const error = document.getElementById('error');
+            const errorMessage = document.getElementById('errorMessage');
+            const resultSection = document.getElementById('resultSection');
+            const faviconImg = document.getElementById('faviconImg');
+            const iconUrl = document.getElementById('iconUrl');
+            const iconSize = document.getElementById('iconSize');
+            const websiteDomain = document.getElementById('websiteDomain');
+            
+            fetchBtn.addEventListener('click', fetchFavicon);
+            
+            function fetchFavicon() {
+                // 重置状态
+                resultSection.style.display = 'none';
+                error.style.display = 'none';
+                
+                const url = urlInput.value.trim();
+                
+                if (!url) {
+                    showError('请输入有效的网站URL');
+                    return;
+                }
+                
+                // 验证URL格式
+                try {
+                    new URL(url);
+                } catch (e) {
+                    showError('请输入有效的URL格式（例如：https://www.example.com）');
+                    return;
+                }
+                
+                loading.style.display = 'block';
+                
+                // 使用代理服务获取favicon，避免CORS问题
+                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+                
+                fetch(proxyUrl)
+                    .then(response => response.json())
+                    .then(data => {
+                        // 解析返回的HTML内容
+                        const parser = new DOMParser();
+                        const htmlDoc = parser.parseFromString(data.contents, 'text/html');
+                        
+                        // 查找favicon链接
+                        let faviconLink = null;
+                        
+                        // 查找标准的favicon链接
+                        const links = htmlDoc.querySelectorAll('link[rel*="icon"]');
+                        if (links.length > 0) {
+                            faviconLink = links[0].href;
+                        }
+                        
+                        // 如果没有找到，尝试默认的favicon.ico
+                        if (!faviconLink) {
+                            const domain = new URL(url).origin;
+                            faviconLink = `${domain}/favicon.ico`;
+                        }
+                        
+                        // 如果链接是相对路径，转换为绝对路径
+                        if (faviconLink.startsWith('/')) {
+                            const domain = new URL(url).origin;
+                            faviconLink = domain + faviconLink;
+                        } else if (!faviconLink.startsWith('http')) {
+                            const domain = new URL(url).origin;
+                            faviconLink = domain + '/' + faviconLink;
+                        }
+                        
+                        // 显示结果
+                        displayFavicon(faviconLink, url);
+                    })
+                    .catch(err => {
+                        console.error('Error:', err);
+                        showError('获取网站图标时出错，请检查URL是否正确或稍后重试');
+                    })
+                    .finally(() => {
+                        loading.style.display = 'none';
+                    });
+            }
+            
+            function displayFavicon(faviconLink, originalUrl) {
+                faviconImg.src = faviconLink;
+                iconUrl.textContent = faviconLink;
+                websiteDomain.textContent = new URL(originalUrl).hostname;
+                
+                // 获取图片尺寸
+                const img = new Image();
+                img.onload = function() {
+                    iconSize.textContent = `${this.width} × ${this.height} 像素`;
+                };
+                img.onerror = function() {
+                    iconSize.textContent = '无法获取尺寸';
+                };
+                img.src = faviconLink;
+                
+                resultSection.style.display = 'block';
+            }
+            
+            function showError(message) {
+                errorMessage.textContent = message;
+                error.style.display = 'block';
+            }
+            
+            // 示例：预填充一个URL
+            urlInput.value = 'https://www.google.com';
+        });
+    </script>
+</body>
+</html>
